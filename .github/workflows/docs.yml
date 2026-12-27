@@ -30,7 +30,10 @@ jobs:
           cache-dependency-path: requirements-docs.txt
 
       - name: Install documentation dependencies
-        run: pip install -r requirements-docs.txt
+        run: |
+          # Only PyPI releases older than 7 days, as Dependabot waits (chili-platform #199).
+          python -m pip install pip==26.3
+          python -m pip install --uploaded-prior-to P7D -r requirements-docs.txt
 
       - name: Build site
         run: mkdocs build --strict
