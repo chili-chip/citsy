@@ -18,6 +18,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # Codeberg refuses downloads from shared addresses at times. The script
+      # downloads only the files that are missing, and checks each hash.
+      - name: Cache the Bitsy 8.15 reference files
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tests/parity/reference/bitsy-8.15
+          key: bitsy-8.15-${{ hashFiles('scripts/fetch_bitsy.cmake') }}
+
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCITSY_BUILD_TESTS=ON -DCITSY_BUILD_EXAMPLES=ON
 
@@ -76,6 +84,17 @@ jobs:
           # Major only: each run takes the newest security release of the LTS.
           node-version: "26"
 
+      # Codeberg refuses downloads from shared addresses at times. The script
+      # downloads only the files that are missing, and checks each hash.
+      - name: Cache the Bitsy 8.15 reference files
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tests/parity/reference/bitsy-8.15
+          key: bitsy-8.15-${{ hashFiles('scripts/fetch_bitsy.cmake') }}
+
+      - name: Test the download script
+        run: node --test tests/parity/fetch_bitsy.test.mjs
+
       - name: Check goldens against Bitsy 8.15
         run: node tests/parity/bitsy_reference.mjs --check
 
@@ -91,6 +110,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      # Codeberg refuses downloads from shared addresses at times. The script
+      # downloads only the files that are missing, and checks each hash.
+      - name: Cache the Bitsy 8.15 reference files
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tests/parity/reference/bitsy-8.15
+          key: bitsy-8.15-${{ hashFiles('scripts/fetch_bitsy.cmake') }}
 
       - name: Build with coverage
         run: |

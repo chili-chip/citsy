@@ -73,5 +73,8 @@ commit on [Codeberg](https://codeberg.org/adamledoux/bitsy) into
 `reference/bitsy-8.15` (ignored by git) and checks each file's SHA-256.
 `bitsy_reference.mjs`, `scripts/gen_builtin_fonts.py` and a CMake configure
 with tests on all run it first, so there is nothing to do by hand; it needs
-network access the first time. The files are under Bitsy's MIT license
+network access the first time. A failed download is tried again three times, and
+CI keeps the files in a cache, because Codeberg sometimes refuses downloads from
+shared addresses. `node --test tests/parity/fetch_bitsy.test.mjs` tests the
+script against a local server. The files are under Bitsy's MIT license
 (`LICENSE.md`, `CREDITS.md` in the download) and are only used by the tests.
