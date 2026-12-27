@@ -158,3 +158,29 @@ jobs:
           else
             echo "::warning title=Code coverage below target::${total}% of lines, target ${TARGET}%. Information only, not blocking."
           fi
+
+  # clang-tidy on the C++ files a pull request changes: warnings on the lines,
+  # for information only (docs/tools.md, "Static analysis"). Never blocks.
+  clang-tidy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # HEAD is the pull request merged into main; HEAD^1 is main.
+          fetch-depth: 2
+
+      - name: Install clang-tidy
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lint"
+          "$RUNNER_TEMP/lint/bin/pip" install --quiet -r requirements-lint.txt
+
+      - name: Configure
+        run: cmake -S . -B build -DCITSY_BUILD_TESTS=OFF -DCITSY_BUILD_EXAMPLES=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+      - name: Check the changed files
+        env:
+          CLANG_TIDY: ${{ runner.temp }}/lint/bin/clang-tidy
+        run: scripts/clang_tidy_changed.sh HEAD^1

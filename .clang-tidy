@@ -1,0 +1,18 @@
+# Advice, not a gate: CI shows these as warnings on the files a pull request
+# changes (docs/tools.md, "Static analysis"; chili-platform #101).
+Checks: >-
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  performance-*,
+  modernize-use-nullptr,
+  modernize-use-override,
+  -bugprone-branch-clone,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-misplaced-widening-cast,
+  -bugprone-narrowing-conversions,
+  -bugprone-signed-bitwise,
+  -clang-analyzer-optin.performance.Padding,
+  -performance-enum-size
+HeaderFilterRegex: '(src|include|backends)/.*'
