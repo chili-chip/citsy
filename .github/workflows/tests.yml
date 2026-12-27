@@ -131,9 +131,12 @@ jobs:
       - name: Report coverage (target 80%, information only)
         if: always()
         run: |
+          # Only PyPI releases older than 7 days, as Dependabot waits (chili-platform #199).
+          python3 -m venv "$RUNNER_TEMP/gcovr" && "$RUNNER_TEMP/gcovr/bin/pip" install pip==26.3 &&
+            "$RUNNER_TEMP/gcovr/bin/pip" install --uploaded-prior-to P7D gcovr==7.2 || true
           # Catch2 is built in build-cov/_deps with the same flags; skip its
           # data files, whose sources gcov cannot find.
-          if ! pipx run gcovr==7.2 --root . --filter 'src/' --filter 'include/' --object-directory build-cov \
+          if ! "$RUNNER_TEMP/gcovr/bin/gcovr" --root . --filter 'src/' --filter 'include/' --object-directory build-cov \
             --gcov-exclude-directories '.*/_deps(/.*)?$' --gcov-ignore-errors=no_working_dir_found \
             --json-summary coverage.json --txt coverage.txt; then
             echo "::warning title=Code coverage::gcovr could not build the report. Information only, not blocking."
