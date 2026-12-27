@@ -86,6 +86,23 @@ MSVC builds use `/W4`. No special flags are required from consumers linking agai
 
 ---
 
+## Static analysis
+
+Every pull request gets two free checks besides the tests:
+
+- **CodeQL** looks for security holes (GitHub's default setup, in the repository settings).
+- **clang-tidy** looks for likely bugs and needless copies in the C++ files the pull request changes. The rules are in `.clang-tidy`. It shows warnings on the lines and never blocks: a warning is a hint, so check before you change code.
+
+Locally, on what you committed since `origin/main`:
+
+```bash
+pip install -r requirements-lint.txt   # in a virtual environment
+cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+scripts/clang_tidy_changed.sh
+```
+
+---
+
 ## Dependencies
 
 ### Core library
